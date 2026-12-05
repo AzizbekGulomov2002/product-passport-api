@@ -8,3 +8,4 @@ staticfiles/
 .pytest_cache/
 .DS_Store
 *.log
+./TAHLIL.md
