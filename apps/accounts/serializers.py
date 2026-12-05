@@ -23,6 +23,13 @@ class OrganizationCreateSerializer(serializers.Serializer):
         )
         return {"organization": organization, "user": user}
 
+    def validate_email(self, value):
+        email = value.lower()
+        if User.objects.filter(email=email).exists():
+            raise serializers.ValidationError("Email already exists.")
+        return email
+
+
 
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=8, required=False)
