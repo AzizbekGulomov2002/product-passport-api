@@ -13,6 +13,6 @@ jobs:
         with:
           host: 164.90.212.252
           username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          key: ${{ secrets.SSH_SECRET_KEY }}
           script: |
             bash ~/deploy.sh
