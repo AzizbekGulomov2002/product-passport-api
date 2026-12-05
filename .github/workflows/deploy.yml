@@ -15,4 +15,8 @@ jobs:
           username: root
           key: ${{ secrets.SSH_SECRET_KEY }}
           script: |
-            bash ~/deploy.sh
+            set -e
+            cd /home/test/product-passport-api
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose up -d --build
