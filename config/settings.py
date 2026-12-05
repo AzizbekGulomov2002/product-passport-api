@@ -97,8 +97,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # CORS settings for frontend access
 CORS_ALLOWED_ORIGINS = os.getenv(
     "CORS_ALLOWED_ORIGINS",
-    "http://localhost:5173",
-    "http://164.90.212.252:3001",
+    "http://localhost:5173,http://164.90.212.252:3001",
 ).split(",")
 
 REST_FRAMEWORK = {
