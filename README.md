@@ -1,11 +1,11 @@
 # Digital Product Passport API
 
-Stack: Python 3.13
-Framework: Django Rest framework
-Authentication: Json Web Token (JWT)
-Database: PostgreSQL
-Cloud code storage: Github
-Deployment: Docker
+Stack: Python 3.13  
+Framework: Django Rest framework  
+Authentication: Json Web Token (JWT)  
+Database: PostgreSQL  
+Cloud code storage: Github  
+Deployment: Docker  
 
 Multi-tenant: org → users (admin/editor) → products → publish → public passport + scans → analytics.
 
@@ -31,28 +31,48 @@ Admin panel:
 - ERD: [docs/Digital-Product-Passport-ERD.pdf](docs/Digital-Product-Passport-ERD.pdf)
 - Task: [docs/Notarify_Python_Django_Full_Stack_DPP_Technical_Task 1.pdf](docs/Notarify_Python_Django_Full_Stack_DPP_Technical_Task%201.pdf)
 
+## .env.example
+
+```env
+SECRET_KEY=dev-secret-key-change-me-please-32b
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+POSTGRES_DB=dpp
+POSTGRES_USER=dpp
+POSTGRES_PASSWORD=dpp
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+
+CORS_ALLOWED_ORIGINS=http://localhost:5173
+
+JWT_ACCESS_MINUTES=60
+JWT_REFRESH_DAYS=7
+
+SLACK_WEBHOOK_URL=
+ANON_THROTTLE_RATE=30/min
+```
+
 ## Running
 
-```bash
-cp .env.example .env
-docker compose up --build
-```
+### Docker
 
-Open:
+1. `cp .env.example .env`
+2. `docker compose up --build`
+3. Open:
+   - API: http://localhost:8000/api/docs/
+   - Admin: http://localhost:8000/admin/
 
-- API endpointt: http://localhost:8000/api/docs/
-- Admin panel: http://localhost:8000/admin/
-
-Localhost running (without Docker):
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
+### Localhost (without Docker)
 
 PostgreSQL needed (`dpp` / `dpp` / `dpp`).
+
+1. `cp .env.example .env`
+2. `python -m venv .venv && source .venv/bin/activate`
+3. `pip install -r requirements.txt`
+4. `python manage.py migrate`
+5. `python manage.py runserver`
+6. Open http://localhost:8000/api/docs/
 
 ## Use
 
@@ -79,7 +99,6 @@ CI runs on GitHub Actions (`.github/workflows/ci.yml`).
 1. Push code to GitHub
 2. On a VPS: clone repo, copy `.env`, run `docker compose up -d --build`
 3. Open `http://SERVER_IP_ADDRESS:8000/api/docs/`
-
 
 ## Additional features (auto notification sender via Slack)
 
